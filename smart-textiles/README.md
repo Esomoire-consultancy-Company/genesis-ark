@@ -27,3 +27,11 @@ cd smart-textiles
 python -m pip install -e '.[test]'
 pytest -v
 ```
+
+## Enterprise capability discovery and handover
+
+For a textile enterprise, this subsystem is a candidate for ENG-PPT (product passports), with narrower supporting ENG-FAB and ENG-GAR engineering capabilities. Its smart-textile taxonomy, compatibility compiler and hierarchical records do not establish complete conventional fabric sourcing, garment development, or regulatory certification.
+
+Before offering a capability through Synnergyze and VSR ONE, verify the exact version and rights, run fresh tests in an isolated environment, define the adapter and data contract, document scope and exclusions, and obtain entitlement and authority approval. A capability reference may then identify the relevant Door, working-team role, data scope, evidence and acceptance state. No real product passport issuance or external data connection is authorized by discovery.
+
+Use synthetic fixtures; do not export client records or private sources. DPP-ready is not regulatory compliance. Production operation remains unverified.
