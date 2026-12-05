@@ -125,3 +125,13 @@ Technical changes belong in reviewable issues and pull requests. Review the rele
 ---
 
 <sub>Genesis ARK · Public repository maintained by Esomoire-consultancy-Company · Gateway R0.1 is an experience proposal, not a production launch.</sub>
+
+## Enterprise capability delivery reference
+
+Synnergyze's proposed delivery model matches industry requirements to reusable, independently qualified capabilities rather than rebuilding an entire stack per enterprise. Genesis is a shared engineering registry and governed infrastructure reference. VSR ONE is the proposed subscription environment for selected services. A client retains its independent enterprise cloud and commercial interface.
+
+The delivery sequence is requirements and authority → capability discovery → rights and readiness assessment → entitlement preparation → enterprise membership, Doors and adapters → working-team assignments, Grid and Calendar → evidence-backed acceptance. Each capability reference records its revision, scope, licensing, readiness, data boundaries, limitations and approval state. Discovery is not deployment.
+
+The Creative Door is a proposed connection between the digital presence Grid, creative assets, work orders and enterprise calendar coordination. Vendor categories remain configurable. The [Smart Textile Registry](smart-textiles/README.md) is a specific engineering candidate; it is not a complete industry operating system or proof of general textile compliance. No private client identifiers, data or configurations belong in this public registry.
+
+Production activation requires separately verified authority and qualification; this documentation grants neither.
