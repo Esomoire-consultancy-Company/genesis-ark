@@ -14,7 +14,7 @@ function evaluateTwin(binding,observations,nowMs) {
     if(matching.some(o=>!Number.isFinite(o.observedAt)||!Number.isFinite(o.expiresAt)||o.observedAt>nowMs||o.expiresAt<=o.observedAt||typeof o.evidenceRef!=="string"||!o.evidenceRef.startsWith("fixture:")||o.evidenceRef.length<=8||!["PASS","FAIL","DENIED","UNAVAILABLE"].includes(o.result)))return {check,state:"INVALID"};
     const sorted=matching.slice().sort((a,b)=>b.observedAt-a.observedAt);
     const o=sorted[0];
-    if(sorted.some((v,i)=>i>0&&v.observedAt===o.observedAt&&(v.result!==o.result||v.evidenceRef!==o.evidenceRef)))return {check,state:"CONFLICT"};
+    if(sorted.some((v,i)=>i>0&&v.observedAt===o.observedAt&&(v.result!==o.result||v.evidenceRef!==o.evidenceRef||v.expiresAt!==o.expiresAt)))return {check,state:"CONFLICT"};
     if(o.expiresAt<=nowMs||nowMs-o.observedAt>maxAgeMs)return {check,state:"STALE",evidenceRef:o.evidenceRef};
     return {check,state:o.result,evidenceRef:o.evidenceRef};
   });
@@ -44,6 +44,9 @@ function runQualification() {
   test("wrong board evidence excluded",evaluateTwin(f.binding,changed("board",{boardId:"other-fixture"}),now).status,"UNVERIFIED");
   test("future event rejected",evaluateTwin(f.binding,changed("os",{observedAt:now+1}),now).status,"UNVERIFIED");
   test("conflicting simultaneous evidence",evaluateTwin(f.binding,[...f.observations,{...f.observations[0],result:"FAIL"}],now).status,"UNVERIFIED");
+  const expiryConflict={...f.observations[0],expiresAt:now};
+  test("conflicting expiry forward",evaluateTwin(f.binding,[...f.observations,expiryConflict],now).status,"UNVERIFIED");
+  test("conflicting expiry reverse",evaluateTwin(f.binding,[expiryConflict,...f.observations],now).status,"UNVERIFIED");
   test("live mode refused",evaluateTwin({...f.binding,mode:"live"},f.observations,now).status,"UNVERIFIED");
   test("live event excluded",evaluateTwin(f.binding,changed("function",{mode:"live"}),now).status,"UNVERIFIED");
   test("missing evidence reference",evaluateTwin(f.binding,changed("river",{evidenceRef:""}),now).status,"UNVERIFIED");
