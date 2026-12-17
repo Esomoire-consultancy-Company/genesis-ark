@@ -1,0 +1,108 @@
+{
+  "version": "0.1",
+  "domain": "Technology Arc 04",
+  "parentTemplate": "VSR-EL-SVC-001",
+  "packages": [
+    {
+      "id": "GEN-SVC-001",
+      "name": "Lifecycle architecture",
+      "path": null,
+      "status": "documented",
+      "assertions": 0
+    },
+    {
+      "id": "GEN-SVC-002",
+      "name": "Lifecycle costing register",
+      "path": null,
+      "status": "workbook_external_to_branch",
+      "assertions": 0
+    },
+    {
+      "id": "GEN-SVC-003",
+      "name": "Service workflow",
+      "path": "../reference.mjs",
+      "status": "reference_tested",
+      "assertions": 16
+    },
+    {
+      "id": "GEN-SVC-004",
+      "name": "Persistent registry",
+      "path": "../db/schema.sql",
+      "status": "verification_blocked",
+      "assertions": 0
+    },
+    {
+      "id": "GEN-SVC-005",
+      "name": "Authenticated gateway",
+      "path": "../gateway.mjs",
+      "status": "reference_tested",
+      "assertions": 28
+    },
+    {
+      "id": "GEN-SVC-006",
+      "name": "Service frontend",
+      "path": "../ui/index.html",
+      "status": "prototype_reference_tested",
+      "assertions": 9
+    },
+    {
+      "id": "GEN-SVC-007",
+      "name": "Partner provisioning",
+      "path": "../provisioning/qualification.mjs",
+      "status": "reference_tested",
+      "assertions": 14
+    },
+    {
+      "id": "GEN-SVC-008",
+      "name": "Manufacturer intelligence",
+      "path": "../intelligence/cohort.mjs",
+      "status": "reference_tested",
+      "assertions": 25
+    },
+    {
+      "id": "GEN-SVC-009",
+      "name": "Commercial pilot",
+      "path": "../pilot/economics.mjs",
+      "status": "plan_and_reference_tested",
+      "assertions": 9
+    },
+    {
+      "id": "GEN-SVC-010",
+      "name": "Deployment kit",
+      "path": "../deployment/README.md",
+      "status": "planning_reference",
+      "assertions": 0
+    },
+    {
+      "id": "GEN-SVC-011",
+      "name": "Spare parts",
+      "path": "../spares/inventory.mjs",
+      "status": "reference_tested",
+      "assertions": 27
+    },
+    {
+      "id": "GEN-SVC-012",
+      "name": "Return Back",
+      "path": "../return-back/recovery.mjs",
+      "status": "reference_tested",
+      "assertions": 24
+    },
+    {
+      "id": "GEN-SVC-013",
+      "name": "Lifecycle control room",
+      "path": "./master.mjs",
+      "status": "reference_tested",
+      "assertions": 23
+    }
+  ],
+  "referenceAssertions": 175,
+  "releaseState": "not_activated",
+  "blockers": [
+    "Neon quota HTTP 423 (previous attempt; not rechecked)",
+    "PostgreSQL acceptance pending",
+    "DigitalMe/Warden live integration pending",
+    "RiverOS durable delivery pending",
+    "Browser and partner acceptance pending"
+  ],
+  "note": "Assertion counts recorded from individual development harnesses; not a new end-to-end run. GEN-SVC-001/002 original artifacts not verified in this branch."
+}
