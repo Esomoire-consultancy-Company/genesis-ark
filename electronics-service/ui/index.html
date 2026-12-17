@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VSR | Electronics Service</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#eaf0f4;background:#101820;color-scheme:dark}*{box-sizing:border-box}body{margin:0}header{padding:24px 5vw;border-bottom:1px solid #34434d;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:1.5rem;margin:0}h2{font-size:1.1rem}p{line-height:1.5;color:#b9c8d0}small{color:#b9c8d0}main{max-width:1160px;margin:auto;padding:24px 5vw}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}button,select,input{font:inherit;padding:10px 14px;border:1px solid #526773;border-radius:8px;background:#1d2b35;color:inherit}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#176457;border-color:#63b5a3}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7ad7c5}button:disabled{opacity:.5;cursor:default}.panel{border:1px solid #34434d;background:#16232c;padding:18px;border-radius:12px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.metric{padding:16px;border:1px solid #34434d;border-radius:10px}.metric strong{display:block;font-size:1.6rem;margin:8px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:#a9bac4}.pill{border:1px solid #526773;border-radius:20px;padding:4px 10px;font-size:.8rem}.warn{color:#f4c87a}.order{border-top:1px solid #34434d;padding:18px 0}.order:first-child{border:0}label{display:block;margin:8px 0}input{width:100%;max-width:420px}#message{min-height:24px;color:#a9dfc5}#message.error{color:#ffb4a8}footer{padding:20px 5vw;border-top:1px solid #34434d}.timeline{font-size:.85rem;line-height:1.8;color:#b9c8d0}
+</style></head><body>
+<header><div><small>GENESIS / VSR · TECHNOLOGY ARC 04</small><h1>Electronics Service Cloud Store</h1></div><span class="pill warn">Synthetic demo · R0.1</span></header>
+<main><p>Explore the same service order from each operational workspace. Switching roles is a demonstration feature, not authentication. No customer data or external services are connected.</p>
+<nav id="nav" aria-label="Workspace"></nav><div class="row"><label for="role">Demo principal</label><select id="role"></select><button id="reset">Reset demo</button></div>
+<div id="message" role="status" aria-live="polite"></div><section id="content" aria-label="Workspace content"></section>
+</main><footer><small>DigitalMe · Warden · Product Passport · RiverOS · SILK — planned integration, not live.</small></footer>
+<script type="module">
+import {createStore,seed} from "../reference.mjs";
+import {workspace} from "./workspace.mjs";
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const btn=(text,action)=>{const b=el("button",text);b.type="button";b.addEventListener("click",action);return b;};
+const names={c:"Customer",t:"Technician",r:"Reception",e:"Engineer",f:"Finance",w:"Warranty officer",i:"Inventory",q:"Quality"};
+const roles={Customer:["c"],Technician:["t"],Store:["r","e","f","w","i","q"],Manufacturer:[]};
+const money=p=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(p/100);
+let store=createStore(seed),view="Store",actor="r";
+function notice(s,error=false){$("message").textContent=s;$("message").className=error?"error":"";}
+function execute(verb,args){try{const o=store.act(actor,verb,args);notice(o.id+" · "+verb+" recorded");render();}catch(e){notice(e.message,true);}}
+function selectView(v){view=v;actor=roles[v][0]||null;notice("");render();}
+function render(){
+ $("nav").replaceChildren(...Object.keys(roles).map(v=>{const b=btn(v,()=>selectView(v));b.setAttribute("aria-pressed",String(view===v));return b;}));
+ $("role").replaceChildren(...roles[view].map(r=>{const o=el("option",names[r]);o.value=r;o.selected=r===actor;return o;}));
+ $("role").disabled=view==="Manufacturer";
+ const root=$("content");root.replaceChildren();
+ root.append(el("h2",view+" workspace"));
+ if(view==="Manufacturer"){
+ const m=workspace(view,null,store.list("e")).metrics;
+ const g=el("div",undefined,"grid");
+ for(const [k,v] of [["Service orders",m.total],["Closed orders",m.closed],["Consumed parts cost",money(m.partsPaise)],["Total quoted value",money(m.quotedPaise)]]){const a=el("div",undefined,"metric");a.append(el("small",k),el("strong",String(v)));g.append(a);}
+ root.append(g,el("p","Synthetic store-wide aggregate only. Quote totals are not recognized revenue or warranty expense."));
+ return;
+ }
+ if(actor==="r"){
+ const p=el("div",undefined,"panel");p.append(el("h2","Reception · new work order"));
+ const lab=el("label","Reported symptom");lab.htmlFor="symptom";const input=el("input");input.id="symptom";input.value="Battery degradation";
+ p.append(lab,input,el("p","Device D1 · Genesis Phone · synthetic Product Passport"),btn("Receive device",()=>execute("intake",{device:"D1",symptom:input.value})));root.append(p);
+ }
+ const data=workspace(view,actor,store.list(actor));
+ if(!data.orders.length){root.append(el("p","No work orders visible to this demo principal."));return;}
+ const panel=el("div",undefined,"panel");
+ for(const o of data.orders){
+ const row=el("article",undefined,"order");
+ row.append(el("h2",o.id+" · Genesis Phone"),el("span",o.status.replaceAll("_"," "),"pill"),el("p",o.symptom));
+ if(o.quote)row.append(el("p","Quotation: "+money(o.quote.amount)+" · "+o.quote.payer));
+ const a=o.action,id=o.id;
+ if(a==="diagnose")row.append(btn("Record battery diagnosis",()=>execute(a,{id,fault:"Battery degradation",code:"BAT"})));
+ if(a==="quote"){row.append(btn("Quote ₹1,000 customer-paid",()=>execute(a,{id,payer:"customer",amount:100000})),btn("Quote ₹1,000 warranty fixture",()=>execute(a,{id,payer:"warranty",amount:100000,coverageRef:"DEMO-COVERAGE"})));}
+ if(a==="approve")row.append(btn("Approve quoted amount",()=>execute(a,{id})));
+ if(a==="assign")row.append(btn("Assign technician",()=>execute(a,{id,technician:"t"})));
+ if(a==="consume")row.append(btn("Consume one battery module",()=>execute(a,{id,part:"BAT",qty:1})));
+ if(a==="repair")row.append(btn("Record repair report",()=>execute(a,{id,report:"Synthetic repair completed"})));
+ if(a==="quality")row.append(btn("Pass QA",()=>execute(a,{id,pass:true,evidence:"DEMO-PASS"})),btn("Return for rework",()=>execute(a,{id,pass:false,evidence:"DEMO-FAIL"})));
+ if(a==="handback")row.append(btn("Acknowledge receipt",()=>execute(a,{id,receipt:"DEMO-RECEIPT"})));
+ const details=el("details");details.append(el("summary","Service event journal"));
+ const timeline=el("ol",undefined,"timeline");
+ for(const ev of store.evidence(actor,id))timeline.append(el("li",ev.verb+" · "+ev.detail.status));
+ details.append(timeline);row.append(details);panel.append(row);
+ }
+ root.append(panel);
+}
+$("role").addEventListener("change",e=>{actor=e.target.value;notice("");render();});
+$("reset").addEventListener("click",()=>{store=createStore(seed);view="Store";actor="r";notice("Synthetic fixtures reset");render();});
+render();
+</script></body></html>

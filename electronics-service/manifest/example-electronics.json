@@ -1,0 +1,302 @@
+{
+  "id": "DEMO-EL-SVC-1200",
+  "revision": 1,
+  "schemaVersion": "0.1",
+  "status": "draft",
+  "scope": {
+    "estate": "DEMO-ESTATE",
+    "tenant": "DEMO-TENANT",
+    "location": "DEMO-LOCATION",
+    "domain": "04",
+    "template": "retail",
+    "version": "0.1",
+    "door": "service-door",
+    "doorClass": "service",
+    "network": "private",
+    "policy": "DEMO-AAN",
+    "evidenceTarget": "DEMO-RIVER",
+    "runtimes": [
+      "material.v1",
+      "service.v1",
+      "custody.v1",
+      "commercial.v1"
+    ]
+  },
+  "physical": {
+    "propertyRef": "DEMO-PROPERTY-UNVERIFIED",
+    "surveyRef": "DEMO-SURVEY-PENDING",
+    "safetyRef": "DEMO-SAFETY-PENDING",
+    "areaSqFt": 1200,
+    "rooms": [
+      {
+        "id": "room-reception",
+        "name": "Reception",
+        "areaSqFt": 150
+      },
+      {
+        "id": "room-diagnostics",
+        "name": "Diagnostics",
+        "areaSqFt": 100
+      },
+      {
+        "id": "room-repair",
+        "name": "Repair",
+        "areaSqFt": 240
+      },
+      {
+        "id": "room-parts",
+        "name": "Spare parts",
+        "areaSqFt": 100
+      },
+      {
+        "id": "room-quality",
+        "name": "Quality",
+        "areaSqFt": 100
+      },
+      {
+        "id": "room-commercial",
+        "name": "Commercial",
+        "areaSqFt": 60
+      },
+      {
+        "id": "room-handback",
+        "name": "Handback",
+        "areaSqFt": 60
+      },
+      {
+        "id": "room-returns",
+        "name": "Return Back",
+        "areaSqFt": 80
+      },
+      {
+        "id": "room-utility",
+        "name": "Utility",
+        "areaSqFt": 60
+      },
+      {
+        "id": "room-staff",
+        "name": "Staff",
+        "areaSqFt": 60
+      },
+      {
+        "id": "room-circulation",
+        "name": "Circulation",
+        "areaSqFt": 190
+      }
+    ],
+    "assets": [
+      {
+        "id": "asset-terminal",
+        "room": "room-reception",
+        "specRef": "DEMO-TERMINAL",
+        "ownerRef": "DEMO-OWNER",
+        "maintenanceRef": "DEMO-MAINTENANCE"
+      },
+      {
+        "id": "asset-bench",
+        "room": "room-repair",
+        "specRef": "DEMO-BENCH",
+        "ownerRef": "DEMO-OWNER",
+        "maintenanceRef": "DEMO-MAINTENANCE"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-intake",
+        "room": "room-reception",
+        "face": "face-intake",
+        "positionRef": "DEMO-POSITION"
+      }
+    ]
+  },
+  "digital": {
+    "backendRef": "DEMO-BACKEND-PENDING",
+    "networkRef": "DEMO-NETWORK-PENDING",
+    "identityRef": "DEMO-DIGITALME",
+    "authorityRef": "DEMO-AAN",
+    "evidenceRef": "DEMO-RIVER",
+    "faces": [
+      {
+        "id": "face-intake",
+        "room": "room-reception",
+        "asset": "asset-terminal"
+      }
+    ],
+    "doors": [
+      {
+        "id": "service-door",
+        "room": "room-reception",
+        "kind": "service",
+        "visibility": "private"
+      }
+    ]
+  },
+  "workflow": {
+    "domainGrammarRef": "VSR-EL-SVC-001@0.1",
+    "flows": [
+      {
+        "id": "flow-intake",
+        "room": "room-reception",
+        "role": "role-reception",
+        "runtime": "service.v1",
+        "verb": "intake",
+        "grammarRef": "VSR-EL-SVC-001@0.1",
+        "evidenceType": "custody"
+      },
+      {
+        "id": "flow-reserve",
+        "room": "room-parts",
+        "role": "role-inventory",
+        "runtime": "material.v1",
+        "verb": "reserve",
+        "grammarRef": "VSR-EL-SVC-001@0.1",
+        "evidenceType": "material"
+      }
+    ]
+  },
+  "commercial": {
+    "currency": "INR",
+    "rateVersion": "DEMO-ALLOWANCES-0.1",
+    "exclusions": "GST, rent, deposits, spare inventory, recurring staffing, statutory fees and specialist works excluded; preliminary budget only.",
+    "mandateRef": "DEMO-MANDATE-PENDING",
+    "items": [
+      {
+        "id": "boq-E01",
+        "description": "Technical benches",
+        "qty": 4,
+        "unitPaise": 2500000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E02",
+        "description": "ESD kits",
+        "qty": 4,
+        "unitPaise": 800000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E03",
+        "description": "Modular repair tools",
+        "qty": 4,
+        "unitPaise": 1200000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E04",
+        "description": "Diagnostic instruments",
+        "qty": 2,
+        "unitPaise": 2500000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E05",
+        "description": "Local extraction allowance",
+        "qty": 2,
+        "unitPaise": 2000000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E06",
+        "description": "QA test equipment",
+        "qty": 1,
+        "unitPaise": 4000000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E07",
+        "description": "Controlled storage racks",
+        "qty": 3,
+        "unitPaise": 1500000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E08",
+        "description": "Intake and operator terminals",
+        "qty": 2,
+        "unitPaise": 3500000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E09",
+        "description": "Network gateway and switching",
+        "qty": 1,
+        "unitPaise": 3500000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E10",
+        "description": "IT backup power allowance",
+        "qty": 1,
+        "unitPaise": 5000000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E11",
+        "description": "Safety equipment allowance",
+        "qty": 1,
+        "unitPaise": 4000000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E12",
+        "description": "Reception and staff furniture",
+        "qty": 1,
+        "unitPaise": 6000000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-E13",
+        "description": "Handling and protective fixtures",
+        "qty": 1,
+        "unitPaise": 2500000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-W01",
+        "description": "General interior fitout",
+        "qty": 1200,
+        "unitPaise": 60000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-W02",
+        "description": "MEP site works allowance",
+        "qty": 1,
+        "unitPaise": 15000000,
+        "category": "capex"
+      },
+      {
+        "id": "boq-S01",
+        "description": "Training and local setup",
+        "qty": 1,
+        "unitPaise": 6000000,
+        "category": "setup"
+      },
+      {
+        "id": "boq-contingency",
+        "description": "10% preliminary contingency",
+        "qty": 1,
+        "unitPaise": 15650000,
+        "category": "capex"
+      }
+    ],
+    "totalPaise": 172150000
+  },
+  "governance": {
+    "operatorRef": "DEMO-OPERATOR-PENDING",
+    "handbackRef": "DEMO-HANDBACK-PENDING",
+    "retentionRef": "DEMO-RETENTION-PENDING",
+    "revocationRef": "DEMO-REVOCATION-PENDING",
+    "assuranceRef": "DEMO-SENTINEL-PENDING",
+    "roles": [
+      {
+        "id": "role-reception",
+        "capabilityRef": "DEMO-INTAKE"
+      },
+      {
+        "id": "role-inventory",
+        "capabilityRef": "DEMO-INVENTORY"
+      }
+    ]
+  }
+}
