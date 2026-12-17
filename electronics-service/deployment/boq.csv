@@ -1,0 +1,17 @@
+code,item,quantity,unit,allowance_inr,line_inr
+E01,Technical benches,4,no,25000,100000
+E02,ESD kits,4,no,8000,32000
+E03,Modular repair tools,4,set,12000,48000
+E04,Diagnostic instruments,2,set,25000,50000
+E05,Local extraction allowance,2,set,20000,40000
+E06,QA test equipment,1,lot,40000,40000
+E07,Controlled storage racks,3,no,15000,45000
+E08,Intake and operator terminals,2,no,35000,70000
+E09,Network gateway and switching,1,lot,35000,35000
+E10,IT backup power allowance,1,lot,50000,50000
+E11,Safety equipment allowance,1,lot,40000,40000
+E12,Reception and staff furniture,1,lot,60000,60000
+E13,Handling and protective fixtures,1,lot,25000,25000
+W01,General interior fitout,1200,sqft,600,720000
+W02,MEP site works allowance,1,lot,150000,150000
+S01,Training and local setup,1,lot,60000,60000
