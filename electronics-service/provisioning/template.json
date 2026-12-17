@@ -1,0 +1,136 @@
+{
+  "templateId": "VSR-EL-SVC-001",
+  "version": "0.1",
+  "status": "draft",
+  "domain": "Technology Arc 04",
+  "tenantClass": "independent_service_business",
+  "visibilityDefault": "private",
+  "rooms": [
+    {
+      "name": "Reception",
+      "roles": [
+        "reception"
+      ],
+      "verbs": [
+        "intake"
+      ]
+    },
+    {
+      "name": "Diagnostics",
+      "roles": [
+        "engineer"
+      ],
+      "verbs": [
+        "diagnose",
+        "assign"
+      ]
+    },
+    {
+      "name": "Commercial",
+      "roles": [
+        "finance",
+        "warranty"
+      ],
+      "verbs": [
+        "quote",
+        "approve"
+      ]
+    },
+    {
+      "name": "Repair",
+      "roles": [
+        "technician"
+      ],
+      "verbs": [
+        "repair"
+      ]
+    },
+    {
+      "name": "Spare Parts",
+      "roles": [
+        "inventory"
+      ],
+      "verbs": [
+        "consume"
+      ]
+    },
+    {
+      "name": "Quality",
+      "roles": [
+        "quality"
+      ],
+      "verbs": [
+        "quality"
+      ]
+    },
+    {
+      "name": "Handback",
+      "roles": [
+        "customer"
+      ],
+      "verbs": [
+        "handback"
+      ]
+    },
+    {
+      "name": "Return Back",
+      "status": "future",
+      "verbs": []
+    },
+    {
+      "name": "Engineering",
+      "status": "future",
+      "verbs": []
+    }
+  ],
+  "bindings": {
+    "identity": "DigitalMe",
+    "admission": "Warden AAN",
+    "registry": "Genesis Registry",
+    "evidence": "RiverOS",
+    "rates": "WRP",
+    "settlement": "SILK",
+    "assurance": "Sentinel"
+  },
+  "requiredEvidence": [
+    "business",
+    "location",
+    "mandate",
+    "policy",
+    "assurance",
+    "privacy",
+    "safety",
+    "recovery",
+    "staff",
+    "capability",
+    "bom"
+  ],
+  "activation": {
+    "qualification": "eligible_for_review_only",
+    "requires": [
+      "authorized_operator_acceptance",
+      "registry_binding",
+      "backend_security_acceptance",
+      "independent_sentinel_approval",
+      "service_contract_execution",
+      "live_warden_admission"
+    ],
+    "default": "not_activated"
+  },
+  "exampleCatalog": [
+    {
+      "code": "DEMO-PHONE-BAT",
+      "brand": "Synthetic",
+      "model": "P1",
+      "kind": "repair",
+      "labourPaise": 35000,
+      "visitPaise": 0,
+      "rateVersion": "demo-1",
+      "taxRef": "requires_actual_tax_classification",
+      "warranty": false,
+      "qualificationRef": null,
+      "bomRef": null
+    }
+  ],
+  "notes": "No actual legal entity, rates, evidence, personnel or permissions provisioned. Template values are not contracts or permissions."
+}
